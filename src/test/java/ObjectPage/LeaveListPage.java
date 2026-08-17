@@ -52,6 +52,25 @@ public class LeaveListPage extends BaseController {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    private void click(By locator) {
+        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+    }
+
+    private void jsClick(By locator) {
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+    }
+
+    private void clear(By locator) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).clear();
+    }
+
+    private void type(By locator, String value) {
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        element.clear();
+        element.sendKeys(value);
+    }
+
     // ============================
     // 🔵 COMPLETE WAITS
     // ============================
