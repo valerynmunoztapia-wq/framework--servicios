@@ -14,7 +14,7 @@ public class Runner{
                         "--plugin", "junit:build/test-results/test/cucumber.xml",
                         "--glue", "StepDefinition",
                         "--tags", "@MarketplaceF",
-                        "src/test/resources/features/MarketplaceF.feature"
+                        "src/test/resources/features/MarketplaceFApi.feature"
                 },
                 Thread.currentThread().getContextClassLoader()
         );
