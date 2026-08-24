@@ -33,7 +33,7 @@ Se ha completado una refactorización integral de la suite de pruebas automatiza
 ## ✨ Archivos Nuevos
 
 ### 1. **WaitUtils.java**
-**Ubicación:** `src/test/java/Control/WaitUtils.java`
+**Ubicación:** `src/test/java/Control/ApiWaitUtils.java`
 
 Centraliza toda la lógica de esperas explícitas de Selenium.
 
@@ -55,7 +55,7 @@ sleep(seconds)                                 // Pausa simple
 ---
 
 ### 2. **ElementActions.java**
-**Ubicación:** `src/test/java/Control/ElementActions.java`
+**Ubicación:** `src/test/java/Control/ApiUtils.java`
 
 Encapsula acciones comunes sobre elementos del DOM de forma segura.
 
@@ -79,7 +79,7 @@ isElementPresent(driver, locator)              // Valida presencia
 ---
 
 ### 3. **EjemploPageObject.java**
-**Ubicación:** `src/test/java/ObjectPage/EjemploPageObject.java`
+**Ubicación:** `src/test/java/ApiClient/EjemploPageObject.java`
 
 Template completo para crear nuevos Page Objects siguiendo el patrón refactorizado.
 
@@ -96,7 +96,7 @@ Template completo para crear nuevos Page Objects siguiendo el patrón refactoriz
 ## 🔄 Archivos Refactorizados
 
 ### 1. **MarketplaceFPage.java**
-**Ubicación:** `src/test/java/ObjectPage/MarketplaceFPage.java`
+**Ubicación:** `src/test/java/ApiClient/MarketplaceFApiPage.java`
 
 **Cambios principales:**
 - ✅ Hereda de `BaseController`
@@ -141,7 +141,7 @@ public void ingresarCredenciales(String email, String password) {
 ---
 
 ### 2. **MarketplaceFDefinition.java**
-**Ubicación:** `src/test/java/StepDefinition/MarketplaceFDefinition.java`
+**Ubicación:** `src/test/java/StepDefinition/MarketplaceFApiDefinition.java`
 
 **Cambios principales:**
 - ✅ Eliminadas duplicaciones de métodos
@@ -198,7 +198,7 @@ public void laPaginaPrincipalDeberiaMostrarseCorrectamente() {
 ---
 
 ### 3. **DriverContext.java**
-**Ubicación:** `src/test/java/Control/DriverContext.java`
+**Ubicación:** `src/test/java/Control/ApiContext.java`
 
 **Cambios principales:**
 - ✅ Prevención de inicializaciones duplicadas
@@ -459,7 +459,7 @@ src/test/java/
 │   ├── ✨ ElementActions.java (NUEVO)
 │   ├── 🔄 DriverContext.java (MEJORADO)
 │   └── BaseController.java (Sin cambios)
-├── ObjectPage/
+├── ApiClient/
 │   ├── 🔄 MarketplaceFPage.java (REFACTORIZADO)
 │   └── ✨ EjemploPageObject.java (NUEVO)
 └── StepDefinition/

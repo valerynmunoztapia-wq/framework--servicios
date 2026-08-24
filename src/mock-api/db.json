@@ -26,6 +26,14 @@
         "name": "Valeryn",
         "email": "cliente@audiomusica.com"
       }
+    },
+    {
+      "email": "usuario@gmail.com",
+      "password": "Password123",
+      "id": "JQzmdZP"
+    },
+    {
+      "id": "pTcxeTy"
     }
   ],
   "checkout": [

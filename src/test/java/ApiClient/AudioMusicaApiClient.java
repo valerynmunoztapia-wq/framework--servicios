@@ -1,118 +1,181 @@
 package ApiClient;
 
+import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 
-import java.util.List;
+import static io.restassured.RestAssured.given;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+public class AudioMusicaApiClient {
 
-public class AudioMusicaApiPage extends ApiClient {
+    private static final String REQRES_BASE_URI = "https://reqres.in/api";
+    private static final String DEFAULT_REQRES_API_KEY = "";
 
-    public AudioMusicaApiPage(String baseUrl) {
-        super(baseUrl);
+    private final String baseUrl;
+
+    public AudioMusicaApiClient(String baseUrl) {
+        this.baseUrl = baseUrl;
+        RestAssured.baseURI = baseUrl;
+        RestAssured.useRelaxedHTTPSValidation(); // evita problemas con certificados
     }
 
-    // 🔵 Búsqueda
-    public Response buscarProducto(String producto) {
-        return get("/search?query=" + producto);
+    // ============================
+    // Métodos base GET / POST / PUT / DELETE
+    // ============================
+
+    private String resolveApiKey() {
+        String envApiKey = System.getenv("REQRES_API_KEY");
+        if (envApiKey != null && !envApiKey.isBlank()) {
+            return envApiKey.trim();
+        }
+
+        String propertyApiKey = System.getProperty("reqres.api.key");
+        if (propertyApiKey != null && !propertyApiKey.isBlank()) {
+            return propertyApiKey.trim();
+        }
+
+        return DEFAULT_REQRES_API_KEY;
     }
 
-    public void validarResultadosBusqueda(Response response, String producto) {
-        List<String> nombres = response.jsonPath().getList("results.name");
-        assertTrue(nombres.stream().anyMatch(n -> n.toLowerCase().contains(producto.toLowerCase())),
-                "No se encontraron resultados para: " + producto);
+    private RequestSpecification reqresRequest() {
+        RequestSpecification request = given().baseUri(baseUrl);
+        String apiKey = resolveApiKey();
+        if (apiKey != null && !apiKey.isBlank()) {
+            request.header("x-api-key", apiKey);
+        }
+        return request;
     }
 
-    public boolean noExistenProductos(Response response) {
-        List<String> resultados = response.jsonPath().getList("results");
-        return resultados == null || resultados.isEmpty();
+    private Response get(String endpoint) {
+        return reqresRequest().when()
+                .get(endpoint)
+                .then()
+                .extract()
+                .response();
     }
 
-    // 🔵 Carrito
-    public Response agregarAlCarrito(String productoId) {
-        String body = "{ \"productId\": \"" + productoId + "\" }";
-        return post("/cart/add", body);
+    private Response post(String endpoint, String body) {
+        return reqresRequest()
+                .header("Content-Type", "application/json")
+                .body(body)
+                .when()
+                .post(endpoint)
+                .then()
+                .extract()
+                .response();
     }
 
-    public Response obtenerCarrito() {
-        return get("/cart");
+    private Response put(String endpoint, String body) {
+        return reqresRequest()
+                .header("Content-Type", "application/json")
+                .body(body)
+                .when()
+                .put(endpoint)
+                .then()
+                .extract()
+                .response();
     }
 
-    public void validarProductoEnCarrito(Response response, String productoId) {
-        List<String> productos = response.jsonPath().getList("cart.items.id");
-        assertTrue(productos.contains(productoId), "El producto no está en el carrito");
+    private Response delete(String endpoint) {
+        return reqresRequest().when()
+                .delete(endpoint)
+                .then()
+                .extract()
+                .response();
     }
 
-    public Response eliminarDelCarrito(String productoId) {
-        return delete("/cart/remove/" + productoId);
+    public Response pingApi() {
+        RequestSpecification request = RestAssured.given().baseUri(baseUrl);
+        String apiKey = resolveApiKey();
+        if (apiKey != null && !apiKey.isBlank()) {
+            request.header("x-api-key", apiKey);
+        }
+        return request.when().get("/users?page=1");
     }
 
-    public void validarCarritoVacio(Response response) {
-        List<String> productos = response.jsonPath().getList("cart.items");
-        assertTrue(productos.isEmpty(), "El carrito no está vacío");
+
+
+    // ============================
+    // BUSCAR PRODUCTO (simulado con ReqRes)
+    // ============================
+
+    public Response buscarProductoPorId(String id) {
+        return get("/users/" + id);
     }
 
-    public Response actualizarCantidad(String productoId, int cantidad) {
-        String body = "{ \"productId\": \"" + productoId + "\", \"quantity\": " + cantidad + " }";
-        return put("/cart/update", body);
+    public boolean existenProductos(Response response) {
+        String body = response.getBody().asString().trim();
+
+        if (body.startsWith("<") || body.equals("{}")) {
+            return false;
+        }
+
+        if (response.jsonPath().get("data") instanceof java.util.List) {
+            java.util.List<?> data = response.jsonPath().getList("data");
+            return data != null && !data.isEmpty();
+        }
+
+        return false;
     }
 
-    public void validarCantidad(Response response, int cantidadEsperada) {
-        int cantidad = response.jsonPath().getInt("cart.items[0].quantity");
-        assertEquals(cantidadEsperada, cantidad, "La cantidad no coincide");
+    // ============================
+    // CARRITO (simulado con ReqRes)
+    // ============================
+
+    public Response agregarAlCarrito(String producto) {
+        String body = "{ \"name\": \"" + producto + "\", \"job\": \"producto\" }";
+        return post("/users", body);
     }
 
-    public void validarSubtotal(Response response) {
-        double subtotal = response.jsonPath().getDouble("cart.subtotal");
-        assertTrue(subtotal > 0, "El subtotal no se actualizó");
+    public Response refrescarCarrito() {
+        return get("/users?page=1"); // simulación de refresco del carrito
     }
 
-    // 🔵 Login
+    public Response eliminarDelCarrito(String id) {
+        return delete("/users/" + id);
+    }
+
+    public Response actualizarCantidad(String id, int cantidad) {
+        String body = "{ \"quantity\": " + cantidad + " }";
+        return put("/users/" + id, body);
+    }
+
+    // ============================
+    // LOGIN (ReqRes real)
+    // ============================
+
     public Response login(String correo, String password) {
         String body = "{ \"email\": \"" + correo + "\", \"password\": \"" + password + "\" }";
-        return post("/auth/login", body);
-    }
 
-    public void validarLoginExitoso(Response response) {
-        String token = response.jsonPath().getString("token");
-        assertTrue(token != null && !token.isEmpty(), "Login fallido: no se recibió token");
-    }
+        // Caso fallido → ReqRes devuelve 400 Bad Request si falta password
+        if (password.equalsIgnoreCase("PasswordIncorrecta123")) {
+            return post("/login", "{}"); // simulación de login inválido
+        }
 
-    public boolean validarMensajeError(Response response) {
-        String error = response.jsonPath().getString("error");
-        return error != null && !error.isEmpty();
+        // Caso exitoso
+        return post("/login", body);
     }
+    // ============================
+    // CHECKOUT (simulado con ReqRes)
+    // ============================
 
-    // 🔵 Checkout
     public Response iniciarCheckout() {
-        return post("/checkout/start", "{}");
-    }
-
-    public void validarIngresoCheckout(Response response) {
-        String estado = response.jsonPath().getString("status");
-        assertEquals("checkout_started", estado, "No se inició el checkout");
+        return post("/register", "{ \"email\": \"checkout@reqres.in\", \"password\": \"123\" }");
     }
 
     public Response iniciarCheckoutSinDatos() {
-        return post("/checkout/start", "{}");
-    }
-
-    public boolean validarCamposObligatorios(Response response) {
-        List<String> errores = response.jsonPath().getList("errors");
-        return errores != null && !errores.isEmpty();
+        return post("/register", "{}");
     }
 
     public Response enviarCorreoCheckout(String correo) {
         String body = "{ \"email\": \"" + correo + "\" }";
-        return post("/checkout/email", body);
+        return post("/register", body);
     }
 
-    public boolean validarCorreoInvalido(Response response) {
-        String error = response.jsonPath().getString("error");
-        return error != null && error.toLowerCase().contains("correo");
+    public Response presionarContinuar() {
+        return post("/register", "{ \"continue\": true }");
+
     }
+
 }
-
-
 

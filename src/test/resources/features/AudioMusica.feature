@@ -1,76 +1,81 @@
+@AudioMusica
 Feature: Comprar producto en Audiomusica (API)
 
-  @Marketplace @TC-005
+  Background:
+    Scenario: Verificar que la API de Audiomusica está disponible
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When hago una petición GET a la API de audiomusica
+    Then la API de audiomusica responde con status 200
+
+  @AudioMusica @TC-005
   Scenario: Buscar un producto inexistente
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When busco el producto "zzzdddd123"
-    Then la respuesta debe indicar que no existen productos
+    When busco el producto en audiomusica "999"
+    Then la respuesta debe indicar que no existen productos en audiomusica
 
-  @Marketplace @TC-006
-  Scenario: Agregar producto al carrito
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When busco el producto "GUITARRA"
-    Then la respuesta debe incluir productos
-    When agrego el producto "GUITARRA" al carrito
-    Then el producto "GUITARRA" debe estar en el carrito
+  @AudioMusica @TC-006
+  Scenario: Agregar producto al carrito de audiomusica
+    When busco el producto en audiomusica "GUITARRA"
+    Then la respuesta debe incluir productos en audiomusica
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    Then el producto "GUITARRA" debe estar en el carrito de audiomusica
 
-  @Marketplace @TC-007
+  @AudioMusica @TC-007
   Scenario: Agregar múltiples unidades
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When busco el producto "GUITARRA"
-    Then la respuesta debe incluir productos
-    When agrego el producto "GUITARRA" al carrito
-    And aumento la cantidad del producto a 2
-    Then la cantidad en el carrito debe ser 2
-    And el subtotal debe actualizarse
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When busco el producto en audiomusica "GUITARRA"
+    Then la respuesta debe incluir productos en audiomusica
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    And aumento la cantidad del producto en audiomusica a 2
+    Then la cantidad en el carrito de audiomusica debe ser 2
+    And el subtotal de audiomusica debe actualizarse
 
-  @Marketplace @TC-008
+  @AudioMusica @TC-008
   Scenario: Eliminar producto del carrito
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When agrego el producto "GUITARRA" al carrito
-    And elimino el producto "GUITARRA"
-    Then el carrito debe estar vacío
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    And elimino el producto "GUITARRA" del carrito de audiomusica
+    Then el carrito de audiomusica debe estar vacío
 
-  @Marketplace @TC-009
+  @AudioMusica @TC-009
   Scenario: Carrito persistente
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When agrego el producto "GUITARRA" al carrito
-    And refresco el carrito
-    Then el producto "GUITARRA" debe seguir en el carrito
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    And refresco el carrito de audiomusica
+    Then el producto "GUITARRA" debe estar en el carrito de audiomusica
 
-  @Marketplace @TC-010
+  @AudioMusica @TC-010
   Scenario: Login exitoso
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When inicio sesión con correo "usuario@gmail.com" y contraseña "Password123"
-    Then el login debe ser exitoso
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When inicio sesión en audiomusica con correo "usuario@gmail.com" y contraseña "Password123"
+    Then en audiomusica la respuesta debe indicar login exitoso
 
-  @Marketplace @TC-013
+  @AudioMusica @TC-013
   Scenario: Login inválido
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When inicio sesión con correo "usuario@gmail.com" y contraseña "PasswordIncorrecta123"
-    Then la respuesta debe mostrar mensaje de error
-    And el usuario debe permanecer sin sesión
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When inicio sesión en audiomusica con correo "usuario@gmail.com" y contraseña "PasswordIncorrecta123"
+    Then en audiomusica la respuesta debe indicar login fallido
+    And el usuario de audiomusica debe permanecer sin sesión
 
-  @Marketplace @TC-014
+  @AudioMusica @TC-014
   Scenario: Inicio del proceso de checkout
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When agrego el producto "GUITARRA" al carrito
-    And inicio el checkout
-    Then la respuesta debe indicar ingreso al checkout
-    And escribo el correo "correo@gmail" en checkout
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    And en audiomusica inicio el checkout
+    Then en audiomusica la respuesta debe indicar ingreso al checkout
+    And en audiomusica escribo el correo "correo@gmail" en checkout de audiomusica
 
-  @Marketplace @TC-019
+  @AudioMusica @TC-019
   Scenario: Validar campos obligatorios del checkout
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When agrego el producto "GUITARRA" al carrito
-    And inicio el checkout sin completar datos
-    Then la respuesta debe mostrar mensaje de campos obligatorios
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    And en audiomusica inicio el checkout sin completar datos
+    Then en audiomusica la respuesta debe mostrar mensaje de campos obligatorios
 
-  @Marketplace @TC-018
+  @AudioMusica @TC-018
   Scenario: Validar formato de correo
-    Given la API base de Audiomusica es "https://api.audiomusica.com"
-    When agrego el producto "GUITARRA" al carrito
-    And inicio el checkout
-    And escribo el correo "correo@" en checkout
-    And presiono continuar
-    Then la respuesta debe mostrar mensaje de correo inválido
+    Given la API base de Audiomusica es "http://localhost:3000"
+    When agrego el producto "GUITARRA" al carrito de audiomusica
+    And en audiomusica inicio el checkout
+    And en audiomusica escribo el correo "correo@" en checkout de audiomusica
+    And en audiomusica presiono continuar
+    Then en audiomusica la respuesta debe mostrar mensaje de correo inválido

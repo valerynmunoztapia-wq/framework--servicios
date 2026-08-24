@@ -7,8 +7,8 @@ Mejorar la **estabilidad**, **mantenibilidad** y **confiabilidad** de la suite d
 
 ## ✅ Mejoras Implementadas
 
-### 1. **Nueva Clase: `WaitUtils.java`** ⏱️
-**Ubicación:** `src/test/java/Control/WaitUtils.java`
+### 1. **Nueva Clase: `ApiWaitUtils.java`** ⏱️
+**Ubicación:** `src/test/java/Control/ApiWaitUtils.java`
 
 Centraliza toda la lógica de esperas explícitas de Selenium, eliminando fallos intermitentes.
 
@@ -27,8 +27,8 @@ Centraliza toda la lógica de esperas explícitas de Selenium, eliminando fallos
 
 ---
 
-### 2. **Nueva Clase: `ElementActions.java`** 🖱️
-**Ubicación:** `src/test/java/Control/ElementActions.java`
+### 2. **Nueva Clase: `ApiUtils.java`** 🖱️
+**Ubicación:** `src/test/java/Control/ApiUtils.java`
 
 Encapsula acciones comunes sobre elementos del DOM de forma segura y consistente.
 
@@ -47,7 +47,7 @@ Encapsula acciones comunes sobre elementos del DOM de forma segura y consistente
 
 ---
 
-### 3. **Refactorizado: `MarketplaceFPage.java`** 📄
+### 3. **Refactorizado: `MarketplaceFApiPage.java`** 📄
 **Cambios clave:**
 
 #### ✨ Mejoras estructurales:
@@ -90,7 +90,7 @@ public void ingresarCredenciales(String email, String password) {
 
 ---
 
-### 4. **Refactorizado: `MarketplaceFDefinition.java`** 🧪
+### 4. **Refactorizado: `MarketplaceFApiDefinition.java`** 🧪
 **Cambios clave:**
 
 #### ✨ Mejoras principales:
@@ -131,7 +131,7 @@ public void laPaginaPrincipalDeberiaMostrarseCorrectamente() {
 
 ---
 
-### 5. **Mejorado: `DriverContext.java`** 🔧
+### 5. **Mejorado: `ApiContext.java`** 🔧
 **Cambios clave:**
 
 #### ✨ Principales mejoras:
@@ -299,11 +299,11 @@ public class MiDefinition {
 
 | Archivo | Tipo | Estado |
 |---------|------|--------|
-| `WaitUtils.java` | ✨ Nuevo | Creado |
-| `ElementActions.java` | ✨ Nuevo | Creado |
-| `MarketplaceFPage.java` | 🔄 Refactorizado | Mejorado |
-| `MarketplaceFDefinition.java` | 🔄 Refactorizado | Mejorado |
-| `DriverContext.java` | 🔄 Mejorado | Actualizado |
+| `ApiWaitUtils.java` | ✨ Nuevo | Creado |
+| `ApiUtils.java` | ✨ Nuevo | Creado |
+| `MarketplaceFApiPage.java` | 🔄 Refactorizado | Mejorado |
+| `MarketplaceFApiDefinition.java` | 🔄 Refactorizado | Mejorado |
+| `ApiContext.java` | 🔄 Mejorado | Actualizado |
 | `Hooks.java` | 🔄 Mejorado | Actualizado |
 
 ---

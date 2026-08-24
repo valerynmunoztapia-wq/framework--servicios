@@ -8,7 +8,7 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite
-@SelectClasspathResource("features") // carpeta de tus .feature
+@SelectClasspathResource("features/audiomusica") // 👈 carpeta, no archivo
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "StepDefinition") // 👈 paquete de tus StepDefinitions
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,

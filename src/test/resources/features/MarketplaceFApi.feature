@@ -2,12 +2,12 @@
 Feature: Navegación en MarketplaceF (API)
 
   Scenario: Abro la API principal
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     Then la API responde con status 200
 
   @MarketplaceF @TC-002
   Scenario Outline: Login exitoso
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When inicio sesión con correo "<correo>" y contraseña "<contraseña>"
     Then el login debe ser exitoso
 
@@ -18,7 +18,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-003
   Scenario Outline: Login inválido
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When inicio sesión con correo "<correo>" y contraseña "<contraseña>"
     Then debería mostrarse un mensaje de error de login
 
@@ -29,7 +29,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-004
   Scenario Outline: Registro de usuario
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When registro usuario con correo "<correo>" y contraseña "<contraseña>"
     Then debo visualizar "Account Created!"
 
@@ -40,7 +40,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-005
   Scenario Outline: Buscar productos
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When busco el producto "<producto>"
     Then los resultados deben incluir "<producto>"
 
@@ -52,7 +52,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-006
   Scenario Outline: Persistencia de búsqueda
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When busco el producto "<producto>"
     And refresco la búsqueda
     Then los resultados deben incluir "<producto>"
@@ -65,7 +65,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-007
   Scenario Outline: Filtrar productos por categoría
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When busco productos en la categoría "<categoría>"
     Then los resultados deben pertenecer a la categoría "<categoría>"
 
@@ -77,7 +77,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-008
   Scenario Outline: Ver detalle de un producto
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When busco el producto "<producto>"
     And selecciono el primer resultado
     Then debería mostrar el detalle del producto con nombre, precio y vendedor
@@ -90,7 +90,7 @@ Feature: Navegación en MarketplaceF (API)
 
   @MarketplaceF @TC-009
   Scenario Outline: Agregar producto al carrito
-    Given la API base de Marketplace es "https://api.miempresa.com/marketplace"
+    Given la API base de Marketplace es "http://localhost:3000"
     When agrego el producto "<productoId>" al carrito
     Then el producto "<productoId>" debe estar en el carrito
 

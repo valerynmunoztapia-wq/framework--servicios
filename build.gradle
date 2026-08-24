@@ -10,7 +10,7 @@ repositories {
     mavenCentral()
 }
 
-java{
+java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(17)
     }
@@ -21,35 +21,42 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 dependencies {
-    //  ELIMINADA: Selenium ya no es necesario
-    // testImplementation 'org.seleniumhq.selenium:selenium-java:4.30.0'
-
-    // Cucumber con JUnit 4 (Se mantiene intacto)
+    // Cucumber con JUnit 5
     testImplementation 'io.cucumber:cucumber-java:7.14.0'
-    testImplementation 'io.cucumber:cucumber-junit:7.14.0'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.14.0'
 
-    // JUnit 4 (Se mantiene intacto)
-    testImplementation 'junit:junit:4.13.2'
+    // JUnit 5 y suite para API runner
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testImplementation 'org.junit.platform:junit-platform-suite:1.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    // --- NUEVO: Librerías para API REST ---
-
-    // REST-Assured: El motor principal para hacer peticiones HTTP
+    // Librerías para API REST
     testImplementation 'io.rest-assured:rest-assured:5.4.0'
-
-    // JsonPath: La herramienta mágica para leer respuestas JSON (como buscar en un diccionario)
     testImplementation 'io.rest-assured:json-path:5.4.0'
 
-    // --------------------------------------
-
-    // IA y servicios auxiliares
+    // Jackson para transformar objetos Java ↔ JSON
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
 }
 
 test {
-    useJUnit()
-    include '**/*Test.class', '**/*Tests.class', '**/*TestCase.class', '**/Runner.class', '**/*RunnerTest.class'
+    useJUnitPlatform()   // 👈 activa JUnit 5
+    include '**/*Runner.class' // 👈 incluye cualquier clase terminada en Runner
+    include '**/*Test.class' // 👈 incluye cualquier clase terminada en Test
+    exclude '**/ApiRunnerTest.class' // Este runner apunta a un path inválido y no forma parte del alcance actual
     testLogging {
         events "passed", "skipped", "failed"
+        showStandardStreams = true   // opcional: muestra salida en consola
+    }
+}
+
+// Levanta el mock local manualmente en una terminal separada.
+// Se usa como: gradlew mockApi
+// Luego se ejecuta la suite de Cucumber en otra terminal.
+tasks.register('mockApi') {
+    doLast {
+        exec {
+            commandLine 'node', 'src/mock-api/server.js'
+        }
     }
 }

@@ -1,62 +1,62 @@
 package ApiClient;
 
+import Core.BaseApiClient;
 import io.restassured.response.Response;
+
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class MarketplaceFApiPage extends ApiClient {
+import static org.junit.jupiter.api.Assertions.*;
 
-    public MarketplaceFApiPage(String baseUrl) {
+public class MarketplaceFApiClient extends BaseApiClient {
+
+    public MarketplaceFApiClient(String baseUrl) {
         super(baseUrl);
     }
 
-    // 🔵 Navegación
+    // HOME
     public Response abrirApiPrincipal() {
-        return getRequest("/");
+        return get("/");
     }
 
-    // 🔵 Login
-    public Response login(String correo, String password) {
-        String body = "{ \"email\": \"" + correo + "\", \"password\": \"" + password + "\" }";
-        return postRequest("/auth/login", body);
+    // LOGIN
+    public Response login(String usuario, String password) {
+        String body = "{ \"user\": \"" + usuario + "\", \"password\": \"" + password + "\" }";
+        return post("/auth/login", body);
     }
 
-    public void validarLoginExitoso(Response response) {
+    public void validarLogin(Response response) {
         String token = response.jsonPath().getString("token");
         assertTrue(token != null && !token.isEmpty(), "Login fallido: no se recibió token");
     }
 
-    public boolean validarLoginError(Response response) {
-        String error = response.jsonPath().getString("error");
-        return error != null && !error.isEmpty();
+    // REGISTRO
+    public Response registrar(String usuario, String email) {
+        String body = "{ \"user\": \"" + usuario + "\", \"email\": \"" + email + "\" }";
+        return post("/auth/register", body);
     }
 
-    // 🔵 Registro
-    public Response registrarUsuario(String correo, String password) {
-        String body = "{ \"email\": \"" + correo + "\", \"password\": \"" + password + "\" }";
-        return postRequest("/auth/register", body);
-    }
-
-    // 🔵 Búsqueda
+    // BUSCAR PRODUCTO
     public Response buscarProducto(String producto) {
-        return getRequest("/search?query=" + producto);
+        return get("/search?query=" + producto);
+    }
+    public boolean validarLoginError(Response response) {
+        String mensaje = response.jsonPath().getString("error");
+        return mensaje != null && !mensaje.isEmpty();
     }
 
-    public void validarResultadosBusqueda(Response response, String producto) {
+    public void validarProductoEncontrado(Response response, String nombreEsperado) {
         List<String> nombres = response.jsonPath().getList("results.name");
-        assertTrue(nombres.stream().anyMatch(n -> n.toLowerCase().contains(producto.toLowerCase())),
-                "No se encontraron resultados para: " + producto);
+        assertTrue(nombres.contains(nombreEsperado), "El producto no fue encontrado");
     }
 
-    // 🔵 Carrito
+    // AGREGAR AL CARRITO
     public Response agregarAlCarrito(String productoId) {
-        String body = "{ \"productId\": \"" + productoId + "\" }";
-        return postRequest("/cart/add", body);
+        String body = "{ \"id\": \"" + productoId + "\" }";
+        return post("/cart/add", body);
     }
 
     public Response obtenerCarrito() {
-        return getRequest("/cart");
+        return get("/cart");
     }
 
     public void validarProductoEnCarrito(Response response, String productoId) {
@@ -64,8 +64,9 @@ public class MarketplaceFApiPage extends ApiClient {
         assertTrue(productos.contains(productoId), "El producto no está en el carrito");
     }
 
+    // ELIMINAR DEL CARRITO
     public Response eliminarDelCarrito(String productoId) {
-        return deleteRequest("/cart/remove/" + productoId);
+        return delete("/cart/remove/" + productoId);
     }
 
     public void validarCarritoVacio(Response response) {
@@ -73,28 +74,23 @@ public class MarketplaceFApiPage extends ApiClient {
         assertTrue(productos.isEmpty(), "El carrito no está vacío");
     }
 
-    // 🔵 Checkout
+    // CHECKOUT
     public Response iniciarCheckout() {
-        return postRequest("/checkout/start", "{}");
+        return post("/checkout/start", "{}");
     }
 
-    public void validarIngresoCheckout(Response response) {
+    public void validarCheckout(Response response) {
         String estado = response.jsonPath().getString("status");
         assertEquals("checkout_started", estado, "No se inició el checkout");
     }
-
-    public Response iniciarCheckoutSinDatos() {
-        return postRequest("/checkout/start", "{}");
-    }
-
     public boolean validarCamposObligatorios(Response response) {
         List<String> errores = response.jsonPath().getList("errors");
         return errores != null && !errores.isEmpty();
     }
-
-    // 🔵 Contacto con vendedor
-    public Response contactarVendedorMessenger(String producto) {
-        String body = "{ \"product\": \"" + producto + "\", \"message\": \"Hola, estoy interesado\" }";
-        return postRequest("/messenger/contact", body);
+    // CONTACTAR SOPORTE
+    public Response contactarSoporte(String mensaje) {
+        String body = "{ \"message\": \"" + mensaje + "\" }";
+        return post("/messenger/contact", body);
     }
 }
+
