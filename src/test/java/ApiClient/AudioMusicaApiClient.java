@@ -85,12 +85,7 @@ public class AudioMusicaApiClient {
     }
 
     public Response pingApi() {
-        RequestSpecification request = RestAssured.given().baseUri(baseUrl);
-        String apiKey = resolveApiKey();
-        if (apiKey != null && !apiKey.isBlank()) {
-            request.header("x-api-key", apiKey);
-        }
-        return request.when().get("/users?page=1");
+        return RestAssured.given().baseUri(baseUrl).when().get("/");
     }
 
 
@@ -100,41 +95,30 @@ public class AudioMusicaApiClient {
     // ============================
 
     public Response buscarProductoPorId(String id) {
-        return get("/users/" + id);
+        return get("/search?query=" + id);
     }
-
     public boolean existenProductos(Response response) {
-        String body = response.getBody().asString().trim();
-
-        if (body.startsWith("<") || body.equals("{}")) {
-            return false;
-        }
-
-        if (response.jsonPath().get("data") instanceof java.util.List) {
-            java.util.List<?> data = response.jsonPath().getList("data");
-            return data != null && !data.isEmpty();
-        }
-
-        return false;
+        java.util.List<?> results = response.jsonPath().getList("results");
+        return results != null && !results.isEmpty();
     }
+
 
     // ============================
     // CARRITO (simulado con ReqRes)
     // ============================
 
+
     public Response agregarAlCarrito(String producto) {
-        String body = "{ \"name\": \"" + producto + "\", \"job\": \"producto\" }";
-        return post("/users", body);
+        String body = "{ \"productId\": \"" + producto + "\" }";
+        return post("/cart/add", body);
     }
 
     public Response refrescarCarrito() {
-        return get("/users?page=1"); // simulación de refresco del carrito
+        return get("/cart");
     }
-
     public Response eliminarDelCarrito(String id) {
-        return delete("/users/" + id);
+        return delete("/cart/remove/" + id);
     }
-
     public Response actualizarCantidad(String id, int cantidad) {
         String body = "{ \"quantity\": " + cantidad + " }";
         return put("/users/" + id, body);
@@ -146,27 +130,20 @@ public class AudioMusicaApiClient {
 
     public Response login(String correo, String password) {
         String body = "{ \"email\": \"" + correo + "\", \"password\": \"" + password + "\" }";
-
-        // Caso fallido → ReqRes devuelve 400 Bad Request si falta password
-        if (password.equalsIgnoreCase("PasswordIncorrecta123")) {
-            return post("/login", "{}"); // simulación de login inválido
-        }
-
-        // Caso exitoso
         return post("/login", body);
     }
+
     // ============================
     // CHECKOUT (simulado con ReqRes)
     // ============================
 
     public Response iniciarCheckout() {
-        return post("/register", "{ \"email\": \"checkout@reqres.in\", \"password\": \"123\" }");
+        return post("/checkout/start", "{}");
     }
 
     public Response iniciarCheckoutSinDatos() {
-        return post("/register", "{}");
+        return post("/checkout/start", "{ \"email\": \"\", \"password\": \"\" }");
     }
-
     public Response enviarCorreoCheckout(String correo) {
         String body = "{ \"email\": \"" + correo + "\" }";
         return post("/register", body);

@@ -8,11 +8,14 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
 @Suite
-@SelectClasspathResource("features/audiomusica") // 👈 carpeta, no archivo
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "StepDefinition") // 👈 paquete de tus StepDefinitions
+@SelectClasspathResource("features/audiomusica")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "StepDefinition, Hooks")
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,
-        value = "pretty, json:target/cucumber-report.json"
+        value = "pretty, json:target/cucumber-report.json, " +
+                "html:target/cucumber-report.html"
 )
 public class ApiRunnerTest {
 }
+
+

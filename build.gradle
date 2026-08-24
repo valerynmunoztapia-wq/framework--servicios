@@ -30,13 +30,16 @@ dependencies {
     testImplementation 'org.junit.platform:junit-platform-suite:1.10.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    // Librerías para API REST
+// Librerías para API REST
     testImplementation 'io.rest-assured:rest-assured:5.4.0'
     testImplementation 'io.rest-assured:json-path:5.4.0'
+    testImplementation 'io.rest-assured:xml-path:5.4.0'   // opcional, si usas XML
 
     // Jackson para transformar objetos Java ↔ JSON
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+
+    implementation 'commons-codec:commons-codec:1.15'
 }
 
 test {

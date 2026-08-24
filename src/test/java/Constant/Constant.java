@@ -1,12 +1,15 @@
 package Constant;
 
 import io.cucumber.java.Scenario;
+import io.restassured.response.Response;
 
 public class Constant {
-    public static final int TIME_RESPONSE = 20;
-    public static final int TIME_DISPLAY = 120;
-    public static final int POLLING = 100;
+    // Scenario actual para adjuntar evidencia
     public static Scenario scenarioStep;
+
+    // Nombre del build o suite
     public static String build_name;
 
+    // Última respuesta de la API (se setea en StepDefinitions)
+    public static Response lastResponse;
 }

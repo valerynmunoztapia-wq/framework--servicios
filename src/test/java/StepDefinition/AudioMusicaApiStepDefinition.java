@@ -4,6 +4,9 @@ import ApiClient.AudioMusicaApiClient;
 import io.cucumber.java.en.*;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Assertions;
+import Constant.Constant;
+
+
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,6 +36,7 @@ public class AudioMusicaApiStepDefinition {
     public void hagoUnaPeticionGETALaApiDeAudiomusica() {
         ensureClient();
         response = audioMusicaApiClient.pingApi();
+        Constant.lastResponse = response;
 
         // Debug: imprimir status y body
         System.out.println("🔎 Status code: " + response.getStatusCode());
@@ -44,6 +48,7 @@ public class AudioMusicaApiStepDefinition {
     public void laApiDeAudiomusicaRespondeConStatus(int statusCode) {
         assertEquals(statusCode, response.getStatusCode(),
                 "La API no respondió con el status esperado");
+        Constant.lastResponse = response;
     }
 
     // ============================
@@ -55,11 +60,13 @@ public class AudioMusicaApiStepDefinition {
         ensureClient();
         ultimoProducto = id;
         response = audioMusicaApiClient.buscarProductoPorId(id);
+        Constant.lastResponse = response;
     }
 
     @Then("la respuesta debe indicar que no existen productos en audiomusica")
     public void validarProductoInexistente() {
-        Assertions.assertEquals(404, response.getStatusCode());
+        assertTrue(!audioMusicaApiClient.existenProductos(response),
+                "Se esperaba que no existieran productos, pero la respuesta trae resultados");
     }
 
 
@@ -78,11 +85,13 @@ public class AudioMusicaApiStepDefinition {
         ensureClient();
         ultimoProducto = productoId;
         response = audioMusicaApiClient.agregarAlCarrito(productoId);
+        Constant.lastResponse = response;
     }
     @When("refresco el carrito de audiomusica")
     public void refrescoElCarritoDeAudiomusica() {
         ensureClient();
         response = audioMusicaApiClient.refrescarCarrito();
+        Constant.lastResponse = response;
     }
 
     @Then("el producto {string} debe estar en el carrito de audiomusica")
@@ -96,6 +105,7 @@ public class AudioMusicaApiStepDefinition {
     public void eliminoElProductoDelCarritoDeAudiomusica(String productoId) {
         ensureClient();
         response = audioMusicaApiClient.eliminarDelCarrito(productoId);
+        Constant.lastResponse = response;
     }
 
     @Then("el carrito de audiomusica debe estar vacío")
@@ -108,6 +118,7 @@ public class AudioMusicaApiStepDefinition {
     public void aumentoLaCantidadDelProductoEnElCarritoDeAudiomusica(int cantidad) {
         ensureClient();
         response = audioMusicaApiClient.actualizarCantidad(ultimoProducto, cantidad);
+        Constant.lastResponse = response;
     }
 
     @Then("la cantidad en el carrito de audiomusica debe ser {int}")
@@ -133,6 +144,7 @@ public class AudioMusicaApiStepDefinition {
     public void inicioSesionConCorreoYContrasena(String correo, String password) {
         ensureClient();
         response = audioMusicaApiClient.login(correo, password);
+        Constant.lastResponse = response;
     }
 
     @Then("en audiomusica la respuesta debe indicar login exitoso")
@@ -164,6 +176,7 @@ public class AudioMusicaApiStepDefinition {
     public void inicioElCheckout() {
         ensureClient();
         response = audioMusicaApiClient.iniciarCheckout();
+        Constant.lastResponse = response;
     }
 
     @Then("en audiomusica la respuesta debe indicar ingreso al checkout")
@@ -176,6 +189,7 @@ public class AudioMusicaApiStepDefinition {
     public void inicioCheckoutSinDatos() {
         ensureClient();
         response = audioMusicaApiClient.iniciarCheckoutSinDatos();
+        Constant.lastResponse = response;
     }
 
     @Then("en audiomusica la respuesta debe mostrar mensaje de campos obligatorios")
@@ -188,6 +202,7 @@ public class AudioMusicaApiStepDefinition {
     public void escriboCorreoCheckout(String correo) {
         ensureClient();
         response = audioMusicaApiClient.enviarCorreoCheckout(correo);
+        Constant.lastResponse = response;
     }
 
     @Then("en audiomusica la respuesta debe mostrar mensaje de correo inválido")
@@ -200,6 +215,7 @@ public class AudioMusicaApiStepDefinition {
     public void presionoContinuarEnAudiomusica() {
         ensureClient();
         response = audioMusicaApiClient.presionarContinuar();
+        Constant.lastResponse = response;
     }
 
     @Then("en audiomusica la respuesta debe indicar que se continuó correctamente")

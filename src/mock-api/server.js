@@ -280,7 +280,7 @@ server.put('/cart/update', (req, res) => {
     return res.status(404).json({ error: 'Producto no encontrado en el carrito' });
   }
 
-  return res.status(200).json({ cart: { items: cart }, quantity });
+  return res.status(200).json({ cart: { items: cart }, quantity: item.quantity, subtotal: item.subtotal });
 });
 
 server.put('/users/:id', (req, res) => {

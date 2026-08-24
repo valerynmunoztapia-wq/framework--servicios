@@ -6,13 +6,11 @@ import io.cucumber.java.*;
 public class Hooks {
 
     private Scenario scenario;
-    private static final String evidenceMode = System.getProperty("evidence", "failOnly");
+    private static final String evidenceMode = System.getProperty("evidence", "fullEvidence");
 
     @Before
     public void setUp(Scenario scenario) {
         this.scenario = scenario;
-
-        // Guardar scenario para StepDefinitions que adjuntan evidencia
         Constant.scenarioStep = scenario;
         Constant.build_name = "Framework Servicios API";
 
@@ -23,8 +21,14 @@ public class Hooks {
 
     @AfterStep
     public void afterStep() {
-        if ("fullEvidence".equalsIgnoreCase(evidenceMode)) {
-            System.out.println("ℹ Evidencia completa activada (ApiContext ya no se usa).");
+        if ("fullEvidence".equalsIgnoreCase(evidenceMode) && Constant.lastResponse != null) {
+            String body = Constant.lastResponse.getBody().asString();
+            scenario.attach(
+                    body.getBytes(),
+                    "application/json",
+                    "[STEP] Response Body"
+            );
+            System.out.println("✓ Evidencia adjuntada en step.");
         }
     }
 
@@ -36,8 +40,14 @@ public class Hooks {
         System.out.println("Scenario " + estado + ": " + scenario.getName());
         System.out.println("=".repeat(80) + "\n");
 
-        if (scenario.isFailed()) {
-            System.out.println("ℹ Adjuntar evidencia desde ApiClient o StepDefinition (ApiContext ya no se usa).");
+        if (scenario.isFailed() && Constant.lastResponse != null) {
+            String body = Constant.lastResponse.getBody().asString();
+            scenario.attach(
+                    body.getBytes(),
+                    "application/json",
+                    "[FAIL] Última respuesta"
+            );
+            System.out.println("✓ Evidencia adjuntada en fallo.");
         }
     }
 }
