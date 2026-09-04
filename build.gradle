@@ -46,7 +46,8 @@ test {
     useJUnitPlatform()   // 👈 activa JUnit 5
     include '**/*Runner.class' // 👈 incluye cualquier clase terminada en Runner
     include '**/*Test.class' // 👈 incluye cualquier clase terminada en Test
-    exclude '**/ApiRunnerTest.class' // Este runner apunta a un path inválido y no forma parte del alcance actual
+    include '**/*Runner.java'
+    include '**/*Test.java'
     testLogging {
         events "passed", "skipped", "failed"
         showStandardStreams = true   // opcional: muestra salida en consola

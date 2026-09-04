@@ -1,48 +1,95 @@
 {
-  "search": [
-    {
-      "id": "1",
-      "name": "Guitarra Acústica"
-    },
-    {
-      "id": "2",
-      "name": "Bajo Eléctrico"
-    }
-  ],
-  "cart": [
-    {
-      "id": "2",
-      "name": "Bajo Eléctrico",
-      "quantity": 1
-    }
-  ],
-  "login": [
-    {
-      "id": "1",
-      "status": "success",
-      "token": "abc123",
-      "user": {
-        "id": 1,
-        "name": "Valeryn",
-        "email": "cliente@audiomusica.com"
+  "AudioMusica": {
+    "search": [
+      { "id": "1", "name": "Guitarra Acústica" },
+      { "id": "2", "name": "Bajo Eléctrico" }
+    ],
+    "cart": [
+      { "id": "2", "name": "Bajo Eléctrico", "quantity": 1 }
+    ],
+    "login": [
+      {
+        "id": "1",
+        "status": "success",
+        "token": "abc123",
+        "user": {
+          "id": 1,
+          "name": "Valeryn",
+          "email": "cliente@audiomusica.com"
+        }
+      },
+      {
+        "email": "usuario@gmail.com",
+        "password": "Password123",
+        "id": "JQzmdZP"
+      },
+      { "id": "pTcxeTy" }
+    ],
+    "checkout": [
+      {
+        "id": "1",
+        "status": "started",
+        "orderId": "AUDIO-001",
+        "message": "Checkout iniciado correctamente"
       }
-    },
-    {
-      "email": "usuario@gmail.com",
-      "password": "Password123",
-      "id": "JQzmdZP"
-    },
-    {
-      "id": "pTcxeTy"
-    }
-  ],
-  "checkout": [
-    {
-      "id": "1",
-      "status": "started",
-      "orderId": "AUDIO-001",
-      "message": "Checkout iniciado correctamente"
-    }
-  ],
+    ]
+  },
+
+  "Marketplacef": {
+    "search": [
+      { "id": "101", "name": "Celular" },
+      { "id": "102", "name": "Tablet" }
+    ],
+    "cart": [],
+    "login": [
+      {
+        "id": "1",
+        "status": "success",
+        "token": "mkt456",
+        "user": {
+          "id": 2,
+          "name": "Cliente Marketplace",
+          "email": "cliente@marketplacef.com"
+        }
+      }
+    ],
+    "checkout": [
+      {
+        "id": "MKT-001",
+        "status": "started",
+        "orderId": "MKT-001",
+        "message": "Checkout Marketplace iniciado"
+      }
+    ]
+  },
+
+  "PcFactory": {
+    "search": [
+      { "id": "201", "name": "Notebook" },
+      { "id": "202", "name": "Monitor" }
+    ],
+    "cart": [],
+    "login": [
+      {
+        "id": "1",
+        "status": "success",
+        "token": "pcf123",
+        "user": {
+          "id": 3,
+          "name": "Cliente PcFactory",
+          "email": "cliente@pcfactory.com"
+        }
+      }
+    ],
+    "checkout": [
+      {
+        "id": "PCF-001",
+        "status": "started",
+        "orderId": "PCF-001",
+        "message": "Checkout PcFactory iniciado"
+      }
+    ]
+  },
+
   "$schema": "./node_modules/json-server/schema.json"
 }
